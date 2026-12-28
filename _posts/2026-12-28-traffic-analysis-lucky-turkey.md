@@ -207,7 +207,7 @@ Within the INI file, we identified a secondary gateway, piuifoasf[.]com, which w
 
 ![Secondary gateway][secondary-gateway]
 
-Immediately after `client32.exe` (i.e., `misEN.exe`) is executed, we observe a persistent connection to `93.152.209[.]36/fakeurl.html`, which serves encoded data. This can be further verified by examining the NetSupport-related strings.
+Immediately after `client32.exe` (i.e., `misEN.exe`) is executed, we observe a persistent connection to `93.152.209[.]36/fakeurl.htm`, which serves encoded data. This can be further verified by examining the NetSupport-related strings.
 
 ![Persistent connection][persistent-connection]
 
