@@ -100,41 +100,39 @@ The PowerShell script is obfuscated; we use [MinusOne][minusone] to deobfuscate 
 
 ![Code snippet 1.1][code-snippet-1.1]
 
-1\. The script first checks whether the device name/hostname contains the string *CLEAN*. If a match is found, execution is terminated. This is likely an environment check designed to evade sandbox analysis.
-
-2\. Interestingly, the PowerShell script embeds a C# wrapper to launch the process in hidden mode, preventing the execution window from being displayed to the user.
-
-3\. Finally, the script references a directory under `ProgramData`, which may serve as a location for storing subsequent payloads or other files.
+1. The script first checks whether the device name/hostname contains the string *CLEAN*. If a match is found, execution is terminated. This is likely an environment check designed to evade sandbox analysis.
+2. Interestingly, the PowerShell script embeds a C# wrapper to launch the process in hidden mode, preventing the execution window from being displayed to the user.
+3. Finally, the script references a directory under `ProgramData`, which may serve as a location for storing subsequent payloads or other files.
 
 **Script Overview 1.2**
 
 ![Code snippet 1.2][code-snippet-1.2]
 
-1\. The script extracts the embedded Python code and writes it to a file in the `TEMP` directory.
+1. The script extracts the embedded Python code and writes it to a file in the `TEMP` directory.
 
 **Script Overview 1.3**
 
 ![Code snippet 1.3][code-snippet-1.3]
 
-1\. The script downloads the embedded Python distribution and extracts it into the local `AppData` directory. It dynamically selects and downloads the appropriate version based on the system architecture.
+1. The script downloads the embedded Python distribution and extracts it into the local `AppData` directory. It dynamically selects and downloads the appropriate version based on the system architecture.
 
 **Script Overview 1.4**
 
 ![Code snippet 1.4][code-snippet-1.4]
 
-1\. The script implements multiple methods for downloading Python and other required files. These include .NET `HttpClient`, .NET `WebClient`, PowerShell `Invoke-WebRequest`, and curl (via `curl.exe`), providing alternative download mechanisms.
+1. The script implements multiple methods for downloading Python and other required files. These include .NET `HttpClient`, .NET `WebClient`, PowerShell `Invoke-WebRequest`, and curl (via `curl.exe`), providing alternative download mechanisms.
 
 **Script Overview 1.5**
 
 ![Code snippet 1.5][code-snippet-1.5]
 
-1\. The script attempts to extract the downloaded Python embedded distribution into the respective directories. If the download or extraction fails, it falls back to downloading the standard Python binary using the previously described download methods.
+1. The script attempts to extract the downloaded Python embedded distribution into the respective directories. If the download or extraction fails, it falls back to downloading the standard Python binary using the previously described download methods.
 
 **Script Overview 1.6**
 
 ![Code snippet 1.6][code-snippet-1.6]
 
-1\. Finally, the embedded Python code is executed using the downloaded Python distribution.
+1. Finally, the embedded Python code is executed using the downloaded Python distribution.
 
 ### SECOND STAGE
 
@@ -142,15 +140,14 @@ The PowerShell script is obfuscated; we use [MinusOne][minusone] to deobfuscate 
 
 ![Code snippet 2.1][code-snippet-2.1]
 
-1\. The embedded Python script begins with hardcoded configuration variables defining the payload URL, working directory, Base64-encoded anchor, and Python runtime download URLs.
+1. The embedded Python script begins with hardcoded configuration variables defining the payload URL, working directory, Base64-encoded anchor, and Python runtime download URLs.
 
 **Script Overview 2.2**
 
 ![Code snippet 2.2][code-snippet-2.2]
 
-1\. The script downloads the MP4 file containing another Python-stage payload. The payload is then decrypted and saved as a Python file in the temporary directory.
-
-2\. Once decrypted and saved, the Python file is executed using the Python interpreter.
+1. The script downloads the MP4 file containing another Python-stage payload. The payload is then decrypted and saved as a Python file in the temporary directory.
+2. Once decrypted and saved, the Python file is executed using the Python interpreter.
 
 ![MP4 payload][mp4-payload]
 
@@ -160,7 +157,7 @@ In parallel, we can observe a request to the specified MP4 resource. The decrypt
 
 **Script Overview 3.1**
 
-1\. Similar to the previous script, this script also begins with hardcoded configuration variables. The key components are described below:
+1. Similar to the previous script, this script also begins with hardcoded configuration variables. The key components are described below:
 
 | Variable         | Value                | Description                                      |
 | ---------------- | -------------------- | ------------------------------------------------|
@@ -173,16 +170,11 @@ In parallel, we can observe a request to the specified MP4 resource. The decrypt
 
 ![Code snippet 3.2][code-snippet-3.2]
 
-1\. The script executes with its window hidden.
-
-2\. It adds an entry to the Windows Run registry key named `OneDriveSyncHelper`, configured to execute `runtime.py` at startup.
-
-3\. It selects a randomly named directory within the Public folder.
-
-4\. It decodes Base64-encoded blobs embedded within the script and drops the extracted files into the selected directory.
-
-5\. Finally, it executes the previously identified `misEN.exe` from the dropped files in the Public directory.
-
+1. The script executes with its window hidden.
+2. It adds an entry to the Windows Run registry key named `OneDriveSyncHelper`, configured to execute `runtime.py` at startup.
+3. It selects a randomly named directory within the Public folder.
+4. It decodes Base64-encoded blobs embedded within the script and drops the extracted files into the selected directory.
+5. Finally, it executes the previously identified `misEN.exe` from the dropped files in the Public directory.
 
 ## EXECUTION
 
